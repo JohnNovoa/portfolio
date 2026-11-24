@@ -17,8 +17,10 @@ assets/js/site.js       Lightbox de imágenes y botón "Copy email"
 assets/fonts/           Archivo variable (licencia OFL)
 assets/img/             Imágenes WebP
 assets/favicon.svg
+assets/John-Novoa-CV.pdf  CV que descargan los botones "Download CV"
 tools/add_image.py      Convierte una imagen original en los WebP del sitio
-404.html, README.md, .nojekyll
+404.html, .nojekyll
+README.md               Solo título, una línea de descripción y el enlace al sitio (decisión de John). No volver a llenarlo.
 ```
 
 Sin frameworks, sin npm, sin paso de compilación para el visitante. Rutas relativas en todo el sitio, salvo `404.html`, que usa rutas absolutas `/portfolio/...` porque GitHub Pages la sirve desde cualquier URL.
@@ -26,6 +28,10 @@ Sin frameworks, sin npm, sin paso de compilación para el visitante. Rutas relat
 ## Cómo se actualiza
 
 El HTML es la fuente: los cambios de texto se hacen directamente en `index.html` y `projects/*.html`. Si un dato se repite (por ejemplo, el nombre o el resumen de un proyecto aparece en la portada y en su página), cambiarlo en todos los sitios.
+
+CV: para actualizarlo, John deja el PDF nuevo y se reemplaza `assets/John-Novoa-CV.pdf` con el mismo nombre (los botones no cambian). Leer el PDF antes de subirlo y comparar las cifras con el sitio (por ejemplo, prototipos y unidades de cada proyecto). Los botones "Download CV" están en el hero de la portada y en el bloque de contacto de la portada y de las 11 páginas de proyecto.
+
+Revisión en móvil: la ventana de Chrome no baja a 390 px. Para probar, servir el sitio con `.venv/Scripts/python -m http.server` y abrir una página del scratchpad que cargue el sitio en un `<iframe>` de 390 px de ancho.
 
 Imágenes nuevas:
 1. Originales de John en `../R-Dog/`, `../R_2A/`, `../R-Kiwi_Pizza/`, `../Other/` y `../sin_marcas/`. Nunca subir originales al repo.
@@ -59,7 +65,7 @@ Vienen de los acuerdos con John para el portafolio. No se rompen aunque la image
 - Sin nombres de proveedores, clientes ni marcas de componentes. Se mantienen las marcas de los empleadores que aparecen en los robots o en los planos.
 - Fotos sin personas, pantallas ni marcas no públicas. QR y números de robot pixelados.
 - Toda imagen lleva pie de foto corto en inglés.
-- Sin teléfono en la web. Contacto: email (johnenovoap@gmail.com) y LinkedIn.
+- Sin teléfono en las páginas del sitio. Contacto: email (johnenovoap@gmail.com), LinkedIn y el CV en PDF. Única excepción: el CV en PDF lleva el teléfono, por decisión de John (23 nov 2026).
 - No mencionar ningún emprendimiento propio de John.
 - No inventar experiencia, cifras, herramientas, certificaciones ni fechas. Si falta un dato, preguntar a John.
 - Nada en el sitio que anuncie búsqueda de empleo ("open to work", "available for hire").
@@ -82,15 +88,15 @@ Vienen de los acuerdos con John para el portafolio. No se rompen aunque la image
 ## Estado al 23 nov 2026
 
 - Sitio publicado en https://johnnovoa.github.io/portfolio/ (GitHub Pages desde `main`, carpeta raíz). John lo revisó en el celular y lo aprobó.
-- Hechos el 23 nov 2026: sitio independiente de Notion, foto nueva y nítida del Quadruped (números de robot pixelados, la mano que toca el robot se dejó), About más corto, inglés como "B2, upper intermediate", resultados del Quadruped (2 prototipos) y del Mobile Humanoid (2 unidades) reescritos, y correcciones de la auditoría web.
+- Hechos el 23 nov 2026: sitio independiente de Notion, foto nueva y nítida del Quadruped (números de robot pixelados, la mano que toca el robot se dejó), About más corto, inglés como "B2, upper intermediate", resultados del Quadruped y del Mobile Humanoid reescritos, y correcciones de la auditoría web.
+- También el 23 nov 2026 (todo publicado, último commit `b11a9be`): CV en PDF con botones "Download CV", títulos de sección en sentence case ("Process & tools", "Impact & results"), README reducido a una descripción corta y pie de foto del collage de "Additional Engineering Projects" cambiado a "Collage of CAD projects".
+- Cifras confirmadas por John: Quadruped, 2 prototipos (el sitio y el CV coinciden). Mobile Humanoid, 2 unidades.
+- Mayúsculas: títulos de sección en sentence case. Los nombres de proyecto (h1 de cada página y títulos de subproyectos) siguen en Title Case porque son nombres.
 - Contexto de los proyectos de robots (de John): todos fueron prototipos de pocas unidades, cada uno desarrollado en un mes de trabajo. El trabajo era convertir un concepto en algo real que cumpliera los requisitos estéticos y funcionales, con soportes, ensamble, materiales y procesos elegidos para que se pudiera fabricar y ensamblar. No era optimizar sino encontrar una solución eficaz. No hablar de moldes ni de SLA en los resultados.
 - Robot.com figura como "2026 - Present" por decisión de John.
 
 ## Pendientes para la próxima sesión
 
-1. CV en PDF. Plan acordado: subirlo como `assets/John-Novoa-CV.pdf` (no como enlace a Drive) y agregar un botón "Download CV" junto a "Email me" en la portada y en el bloque de contacto de todas las páginas. Para actualizarlo, se reemplaza el archivo con el mismo nombre y se hace push.
-   Hecho el 23 nov 2026: `assets/John-Novoa-CV.pdf` con botón "Download CV". John decidió publicarlo con su teléfono (excepción a la regla de no poner el teléfono en la web). El Quadruped tuvo 2 prototipos (sitio y CV coinciden).
-2. Mayúsculas de títulos: hecho el 23 nov 2026. Los títulos de sección van en sentence case ("Process & tools", "Impact & results"). Los nombres de proyecto siguen en Title Case.
-3. Render más grande del Humanoid Robot Dual-Arm Redesign (primer destacado): el original mide 433x738 px y se ve suave en pantallas de alta resolución. John eligió dejar la imagen actual por ahora. El render de Gemini en `../R_2A/` NO se usa: cambia detalles del diseño respecto al CAD real.
-4. SOLIDWORKS Automation Tools: en pausa hasta que John tenga capturas de la versión genérica de las herramientas.
-5. Opcional, John dijo "por ahora no": dominio propio en lugar de github.io.
+1. Render más grande del Humanoid Robot Dual-Arm Redesign (primer destacado): el original mide 433x738 px y se ve suave en pantallas de alta resolución. John eligió dejar la imagen actual por ahora. El render de Gemini en `../R_2A/` NO se usa: cambia detalles del diseño respecto al CAD real.
+2. SOLIDWORKS Automation Tools: en pausa hasta que John tenga capturas de la versión genérica de las herramientas.
+3. Opcional, John dijo "por ahora no": dominio propio en lugar de github.io.
