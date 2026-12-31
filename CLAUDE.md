@@ -31,10 +31,13 @@ El HTML es la fuente: los cambios de texto se hacen directamente en `index.html`
 
 CV: para actualizarlo, John deja el PDF nuevo y se reemplaza `assets/John-Novoa-CV.pdf` con el mismo nombre (los botones no cambian). Leer el PDF antes de subirlo y comparar las cifras con el sitio (por ejemplo, prototipos y unidades de cada proyecto). Los botones "Download CV" están en el hero de la portada y en el bloque de contacto de la portada y de las 11 páginas de proyecto.
 
-Revisión en móvil: la ventana de Chrome no baja a 390 px. Para probar, servir el sitio con `.venv/Scripts/python -m http.server` y abrir una página del scratchpad que cargue el sitio en un `<iframe>` de 390 px de ancho.
+Revisión en móvil: la ventana de Chrome no baja a 390 px. Para probar, servir el sitio con `.venv/Scripts/python -m http.server` y abrir una página del scratchpad que cargue el sitio en un `<iframe>` de 390 px de ancho. También sirve Chrome en modo headless, con estos cuidados:
+- Usar un servidor y un `--user-data-dir` por cada ventana de Chrome en paralelo. Si comparten servidor, algunas no responden.
+- Las imágenes con `loading="lazy"` pueden salir en blanco en la captura aunque carguen bien. Comprobar `naturalWidth` antes de darlas por rotas.
+- El hero usa `100svh`: en una ventana muy alta se estira. No es un error del sitio.
 
 Imágenes nuevas:
-1. Originales de John en `../R-Dog/`, `../R_2A/`, `../R-Kiwi_Pizza/`, `../Other/` y `../sin_marcas/`. Nunca subir originales al repo.
+1. Originales de John en `../R-Dog/`, `../R_2A/`, `../R-Kiwi_Pizza/`, `../Other/`, `../sin_marcas/` y `../Automation_Tools/images/`. Nunca subir originales al repo.
 2. Antes de convertir, revisar la imagen con las reglas de contenido: recortar personas, pixelar QR y números de robot. Las ediciones se hacen en una copia en el scratchpad.
 3. Desde la raíz del repo: `.venv/Scripts/python tools/add_image.py ORIGEN nombre-descriptivo`. Escribe `assets/img/nombre.webp` (hasta 1600 px) y `nombre-sm.webp` (hasta 760 px) e imprime los `width`/`height` para el `<img>`. Avisa si el original mide menos de 1200 px.
 4. Actualizar todas las referencias (portada, página del proyecto, `og:image`) y borrar con `git rm` el WebP viejo si ya no se usa.
@@ -49,7 +52,7 @@ El generador antiguo desde Notion (`tools/build_site.py`) se retiró el 23 nov 2
 - Paleta: azul marino `#0E1B2E` (hero, encabezados de proyecto, nav), tinta `#14243B`, gris claro `#F2F4F6`, blanco, amarillo de seguridad `#FFC72C` como único acento.
 - Tipografía: Archivo variable en todo el sitio. El ancho (`font-stretch`) da el carácter: nombres y títulos expandidos (110 a 125 %).
 - Fondo del hero con cuadrícula fina tipo papel de dibujo.
-- Imágenes de render sobre placas blancas con `object-fit: contain`. Fotos reales con `cover` (clase `cover` en el contenedor).
+- Imágenes de render sobre placas blancas con `object-fit: contain`. Fotos reales con `cover` (clase `cover` en el contenedor). Capturas de programas con la clase `screens` (ancho completo, sin relleno), recortando antes la barra de Windows y los bordes.
 - Una sola animación de entrada en el hero. Respeta `prefers-reduced-motion`. Hover discreto en tarjetas.
 - Responsive: cortes en 1000 px y 680 px. Probar siempre a 1440, 1024, 768 y 390 px.
 - Accesibilidad: foco visible, textos alternativos (los pies de foto), contraste AA, enlace "Skip to content". El aviso "Email copied" se anuncia a lectores de pantalla.
@@ -93,11 +96,19 @@ Vienen de los acuerdos con John para el portafolio. No se rompen aunque la image
 - Cifras confirmadas por John: Quadruped, 2 prototipos (el sitio y el CV coinciden). Mobile Humanoid, 2 unidades.
 - Mayúsculas: títulos de sección en sentence case. Los nombres de proyecto (h1 de cada página y títulos de subproyectos) siguen en Title Case porque son nombres.
 - Contexto de los proyectos de robots (de John): todos fueron prototipos de pocas unidades, cada uno desarrollado en un mes de trabajo. El trabajo era convertir un concepto en algo real que cumpliera los requisitos estéticos y funcionales, con soportes, ensamble, materiales y procesos elegidos para que se pudiera fabricar y ensamblar. No era optimizar sino encontrar una solución eficaz. No hablar de moldes ni de SLA en los resultados.
-- SOLIDWORKS Automation Tools: resultado confirmado por John (31 dic 2026): menos tareas repetitivas, de horas a minutos según el tamaño del proyecto. Se menciona Claude. Orden: Exporter, BOM, Property Manager. Orden de los destacados en la portada (decisión de John): Mobile Humanoid, Automation Tools, Quadruped, Dual-Arm, Pizza Carrier. Los enlaces Previous/Next siguen ese orden. Collage del inicio: Mobile Humanoid físico (la más grande), Dual-Arm, chest frame y molde. Las capturas de ventanas usan la clase `screens` (ancho completo, sin relleno).
-- Robot.com figura como "2026" en el sitio (decisión de John, 31 dic 2026). El CV dice "Jan 2026 - Nov 2026".
+
+## Estado al 31 dic 2026
+
+Todo lo de esta lista está publicado (último commit de contenido: `37d3cf3`).
+
+- Destacados de la portada, en el orden que decidió John: Mobile Humanoid, SOLIDWORKS Automation Tools, Quadruped, Dual-Arm, Pizza Carrier. Los enlaces Previous/Next siguen el mismo orden. Se quitó "Most recent first" porque ya no se cumple.
+- Inicio: descripción nueva (productos físicos, procesos, CAM y FEA) y cuatro imágenes: Mobile Humanoid físico (la más grande), Dual-Arm, análisis del chest frame y molde de inyección.
+- SOLIDWORKS Automation Tools: página completa con capturas y enlace al repo público de cada herramienta. Orden: Exporter, BOM, Property Manager. Resultado confirmado por John: menos tareas repetitivas, de horas a minutos según el tamaño del proyecto. Se menciona Claude. Sin el instalador (SolidWorks Standards Setup), por decisión de John. Material y guía en `../Automation_Tools/`.
+- CV en PDF actualizado. Robot.com figura como "2026" en el sitio (decisión de John). El CV dice "Jan 2026 - Nov 2026".
+- Celular: corregido el espacio vertical de los encabezados de proyecto, el contenido y el pie. Causa: `.wrap` ponía a cero el relleno superior e inferior. En el corte de 680 px, `.wrap` solo debe cambiar el relleno lateral.
+- Pie de página: "Updated December 2026" en las 12 páginas. Actualizarlo cuando cambie el contenido.
 
 ## Pendientes para la próxima sesión
 
 1. Render más grande del Humanoid Robot Dual-Arm Redesign (cuarto destacado): el original mide 433x738 px y se ve suave en pantallas de alta resolución. John eligió dejar la imagen actual por ahora. El render de Gemini en `../R_2A/` NO se usa: cambia detalles del diseño respecto al CAD real.
-2. SOLIDWORKS Automation Tools: página completa y segundo destacado de la portada desde el 31 dic 2026 (material y guía en `../Automation_Tools/`). Publicada con aprobación de John. Sin instalador (SolidWorks Standards Setup), solo enlaces a los repos, por decisión de John.
-3. Opcional, John dijo "por ahora no": dominio propio en lugar de github.io.
+2. Opcional, John dijo "por ahora no": dominio propio en lugar de github.io.
