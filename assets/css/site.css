@@ -245,7 +245,10 @@ figcaption{font-size:14px;color:var(--muted);line-height:1.4;margin-top:10px}
 }
 @media (max-width:680px){
   body{font-size:16px}
-  .wrap{padding:0 20px}
+  .wrap{padding-left:20px;padding-right:20px}
+  .p-head-in{padding-top:32px;padding-bottom:40px;gap:36px}
+  .p-body{padding-top:48px;padding-bottom:64px}
+  .sub:first-of-type{margin-top:0;padding-top:0;border-top:0}
   .mark-name{display:none}
   .nav nav{gap:18px}
   .hero-in{padding-top:44px;padding-bottom:48px}
