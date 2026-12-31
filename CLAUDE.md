@@ -10,7 +10,7 @@ Sitio estático del portafolio de John Novoa, Senior Mechanical Engineer en Colo
 ## Estructura
 
 ```
-index.html              Portada: hero, Selected work (4 destacados), More projects, About, contacto
+index.html              Portada: hero, Selected work (5 destacados), More projects, About, contacto
 projects/<slug>.html    Un caso de estudio por proyecto
 assets/css/site.css     Todo el diseño
 assets/js/site.js       Lightbox de imágenes y botón "Copy email"
@@ -93,10 +93,11 @@ Vienen de los acuerdos con John para el portafolio. No se rompen aunque la image
 - Cifras confirmadas por John: Quadruped, 2 prototipos (el sitio y el CV coinciden). Mobile Humanoid, 2 unidades.
 - Mayúsculas: títulos de sección en sentence case. Los nombres de proyecto (h1 de cada página y títulos de subproyectos) siguen en Title Case porque son nombres.
 - Contexto de los proyectos de robots (de John): todos fueron prototipos de pocas unidades, cada uno desarrollado en un mes de trabajo. El trabajo era convertir un concepto en algo real que cumpliera los requisitos estéticos y funcionales, con soportes, ensamble, materiales y procesos elegidos para que se pudiera fabricar y ensamblar. No era optimizar sino encontrar una solución eficaz. No hablar de moldes ni de SLA en los resultados.
+- SOLIDWORKS Automation Tools: resultado confirmado por John (31 dic 2026): menos tareas repetitivas, de horas a minutos según el tamaño del proyecto. Se menciona Claude. Orden: Exporter, BOM, Property Manager. Las capturas de ventanas usan la clase `screens` (ancho completo, sin relleno).
 - Robot.com figura como "2026 - Present" por decisión de John.
 
 ## Pendientes para la próxima sesión
 
 1. Render más grande del Humanoid Robot Dual-Arm Redesign (primer destacado): el original mide 433x738 px y se ve suave en pantallas de alta resolución. John eligió dejar la imagen actual por ahora. El render de Gemini en `../R_2A/` NO se usa: cambia detalles del diseño respecto al CAD real.
-2. SOLIDWORKS Automation Tools: en pausa hasta que John tenga capturas de la versión genérica de las herramientas.
+2. SOLIDWORKS Automation Tools: página completa y segundo destacado de la portada desde el 31 dic 2026 (material y guía en `../Automation_Tools/`). Aprobada por John para publicar. Sin instalador (SolidWorks Standards Setup), solo enlaces a los repos, por decisión de John.
 3. Opcional, John dijo "por ahora no": dominio propio en lugar de github.io.

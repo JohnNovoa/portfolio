@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SOLIDWORKS Automation Tools | John Novoa</title>
-<meta name="description" content="Python tools built on the SOLIDWORKS API that take repetitive work off the mechanical hardware team: batch deliverables, batch file properties and bills of materials.">
+<meta name="description" content="Three desktop tools I built in Python on the SOLIDWORKS API. They handle the repetitive work between a finished CAD model and the files the workshop needs.">
 <link rel="canonical" href="https://johnnovoa.github.io/portfolio/projects/solidworks-automation-tools.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SOLIDWORKS Automation Tools | John Novoa">
-<meta property="og:description" content="Python tools built on the SOLIDWORKS API that take repetitive work off the mechanical hardware team: batch deliverables, batch file properties and bills of materials.">
+<meta property="og:description" content="Three desktop tools I built in Python on the SOLIDWORKS API. They handle the repetitive work between a finished CAD model and the files the workshop needs.">
 <meta property="og:url" content="https://johnnovoa.github.io/portfolio/projects/solidworks-automation-tools.html">
-<meta property="og:image" content="https://johnnovoa.github.io/portfolio/assets/img/og.jpg">
+<meta property="og:image" content="https://johnnovoa.github.io/portfolio/assets/img/sw-bom-review.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E1B2E">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -31,23 +31,52 @@
 </header>
 <main id="main">
 <article>
-  <header class="p-head no-img">
+  <header class="p-head">
     <div class="wrap p-head-in">
       <div class="p-head-text">
         <a class="back" href="../index.html#work">All projects</a>
-        <p class="meta"><span class="year">2026</span>Design and Manufacturing</p>
+        <p class="meta"><span class="year">2026</span>CAD Automation</p>
         <h1>SOLIDWORKS Automation Tools</h1>
-        <p class="p-lead">Python tools built on the SOLIDWORKS API that take repetitive work off the mechanical hardware team: batch deliverables, batch file properties and bills of materials.</p>
-        <ul class="chips" aria-label="Key skills"><li>CAD</li><li>SolidWorks</li></ul>
+        <p class="p-lead">Three desktop tools I built in Python on the SOLIDWORKS API. They handle the repetitive work between a finished CAD model and the files the workshop needs.</p>
+        <ul class="chips" aria-label="Key skills"><li>CAD Automation</li><li>Python</li><li>SOLIDWORKS API</li><li>Bills of Materials</li><li>Manufacturing Files</li></ul>
       </div>
-      
+      <figure class="p-hero-img screens"><button class="zoom" type="button" aria-label="Enlarge image: BOM generator asking for a missing finish"><img src="../assets/img/sw-bom-review.webp" srcset="../assets/img/sw-bom-review-sm.webp 760w, ../assets/img/sw-bom-review.webp 1438w" sizes="(max-width: 1000px) 100vw, 50vw" width="1438" height="852" alt="List of parts read from an assembly, with the BOM generator asking for the missing finish of one part" decoding="async" fetchpriority="high"></button><figcaption>BOM generator asking for a missing finish</figcaption></figure>
     </div>
   </header>
   <div class="wrap p-body">
-    <section class="block"><h2>Process &amp; tools</h2><ul class="dots"><li>Wrote desktop tools in <strong>Python</strong> on the <strong>SOLIDWORKS API</strong>.</li><li>Batch deliverable generator: produces manufacturing deliverables for many parts and assemblies in one run.</li><li>Batch property manager: fills and edits file properties across a whole project.</li><li>BOM generator: builds assembly bills of materials in Excel.</li><li>Smaller macros for daily CAD tasks.</li></ul></section>
-    
-    
-    <nav class="pager" aria-label="More projects"><a class="pg prev" href="quadruped-delivery-robot.html"><span>Previous</span>Quadruped Delivery Robot</a><a class="pg next" href="mobile-humanoid-robot.html"><span>Next</span>Mobile Humanoid Robot</a></nav>
+    <section class="sub" id="sw-deliverables-exporter">
+      <div class="sub-head">
+        <h2>SW Deliverables Exporter</h2>
+        <p>Each manufactured part needs several files, with the right name and in the right folder.</p>
+        <p>The tool creates STEP, Parasolid, STL, drawing PDF and sheet metal DXF files for the selected parts. It names them from the part properties and sorts them into folders by material and process.</p>
+        <p>At the end it lists the parts that need a check.</p>
+        <a class="more" href="https://github.com/JohnNovoa/sw-deliverables-exporter" target="_blank" rel="noopener">View on GitHub<span class="sr">: SW Deliverables Exporter</span></a>
+      </div>
+      <div class="shots screens"><figure class="shot"><button class="zoom" type="button" aria-label="Enlarge image: Parts found in the project, ready to export"><img src="../assets/img/sw-exporter-review.webp" srcset="../assets/img/sw-exporter-review-sm.webp 760w, ../assets/img/sw-exporter-review.webp 1438w" sizes="(max-width: 1000px) 100vw, 740px" width="1438" height="892" alt="List of parts found in the assembly, with a preview of a sheet metal bracket" decoding="async" loading="lazy"></button><figcaption>Parts found in the project, ready to export</figcaption></figure><figure class="shot"><button class="zoom" type="button" aria-label="Enlarge image: Export in progress, one row per part"><img src="../assets/img/sw-exporter-progress.webp" srcset="../assets/img/sw-exporter-progress-sm.webp 760w, ../assets/img/sw-exporter-progress.webp 1438w" sizes="(max-width: 1000px) 100vw, 740px" width="1438" height="892" alt="Export in progress, with one row per part and one column per file format" decoding="async" loading="lazy"></button><figcaption>Export in progress, one row per part</figcaption></figure></div>
+    </section>
+    <section class="sub" id="sw-bom-generator">
+      <div class="sub-head">
+        <h2>SW BOM Generator</h2>
+        <p>Copying parts and quantities from an assembly to a spreadsheet is slow, and missing data shows up late.</p>
+        <p>The tool reads the assembly and builds the bill of materials in Excel, with a picture of each part and separate sheets for parts and fasteners. It asks for missing values and never changes the SOLIDWORKS files.</p>
+        <p>Totals and spares update when the number of units changes. Each sheet is also saved as a PDF.</p>
+        <a class="more" href="https://github.com/JohnNovoa/sw-bom-generator" target="_blank" rel="noopener">View on GitHub<span class="sr">: SW BOM Generator</span></a>
+      </div>
+      <div class="shots screens"><figure class="shot"><button class="zoom" type="button" aria-label="Enlarge image: Bill of materials created from an assembly"><img src="../assets/img/sw-bom-excel-parts.webp" srcset="../assets/img/sw-bom-excel-parts-sm.webp 760w, ../assets/img/sw-bom-excel-parts.webp 1600w" sizes="(max-width: 1000px) 100vw, 740px" width="1600" height="796" alt="Bill of materials with a picture, material, process and quantity for each part" decoding="async" loading="lazy"></button><figcaption>Bill of materials created from an assembly</figcaption></figure><figure class="shot"><button class="zoom" type="button" aria-label="Enlarge image: Fasteners with spare quantities to order"><img src="../assets/img/sw-bom-excel-fasteners.webp" srcset="../assets/img/sw-bom-excel-fasteners-sm.webp 760w, ../assets/img/sw-bom-excel-fasteners.webp 1600w" sizes="(max-width: 1000px) 100vw, 740px" width="1600" height="645" alt="Fasteners sheet with size, total and quantity to order for each screw and nut" decoding="async" loading="lazy"></button><figcaption>Fasteners with spare quantities to order</figcaption></figure></div>
+    </section>
+    <section class="sub" id="sw-property-manager">
+      <div class="sub-head">
+        <h2>SW Property Manager</h2>
+        <p>Without it, the same project name, finish or material is typed into every part, one file at a time.</p>
+        <p>You open an assembly, select the files that share a value and type it once. The tool lists every change for review before it saves. Its fields and lists come from the company&#x27;s own SOLIDWORKS property file.</p>
+        <p>Properties stay consistent across the assembly, ready for drawings, exports and the BOM.</p>
+        <a class="more" href="https://github.com/JohnNovoa/sw-property-manager" target="_blank" rel="noopener">View on GitHub<span class="sr">: SW Property Manager</span></a>
+      </div>
+      <div class="shots screens"><figure class="shot"><button class="zoom" type="button" aria-label="Enlarge image: One material set on two parts at once"><img src="../assets/img/sw-properties-material.webp" srcset="../assets/img/sw-properties-material-sm.webp 760w, ../assets/img/sw-properties-material.webp 1600w" sizes="(max-width: 1000px) 100vw, 740px" width="1600" height="820" alt="Property manager setting one material on two selected parts" decoding="async" loading="lazy"></button><figcaption>One material set on two parts at once</figcaption></figure><figure class="shot"><button class="zoom" type="button" aria-label="Enlarge image: Five parts edited at the same time"><img src="../assets/img/sw-properties-edit.webp" srcset="../assets/img/sw-properties-edit-sm.webp 760w, ../assets/img/sw-properties-edit.webp 1438w" sizes="(max-width: 1000px) 100vw, 740px" width="1438" height="892" alt="Five parts selected, with a new project name waiting to be applied" decoding="async" loading="lazy"></button><figcaption>Five parts edited at the same time</figcaption></figure></div>
+    </section>
+    <section class="block"><h2>Process &amp; tools</h2><ul class="dots"><li>Built the tools with Claude as Windows desktop apps, in <strong>Python</strong> on the <strong>SOLIDWORKS API</strong>.</li><li>Kept each company&#x27;s rules in settings files, so a new team can use the tools without changing code.</li><li>Wrote smaller macros for daily CAD tasks.</li></ul></section>
+    <section class="impact"><h2>Impact &amp; results</h2><ul class="ticks"><li>Cut repetitive CAD work. Tasks that took <strong>hours</strong>, depending on project size, now take <strong>minutes</strong>.</li><li>Published the three tools as open source on GitHub.</li></ul></section>
+    <nav class="pager" aria-label="More projects"><a class="pg prev" href="humanoid-robot-dual-arm-redesign.html"><span>Previous</span>Humanoid Robot Dual-Arm Redesign</a><a class="pg next" href="removable-pizza-carrier-for-a-delivery-robot.html"><span>Next</span>Removable Pizza Carrier for a Delivery Robot</a></nav>
   </div>
 </article>
 </main>
@@ -69,7 +98,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <span>John Novoa, Senior Mechanical Engineer</span>
-    <span>Updated November 2026</span>
+    <span>Updated December 2026</span>
   </div>
 </footer>
 <dialog class="lightbox" aria-label="Enlarged image">
