@@ -208,6 +208,7 @@ figcaption{font-size:14px;color:var(--muted);line-height:1.4;margin-top:10px}
 .shots.screens{grid-template-columns:1fr}
 .shots.screens .zoom,.p-hero-img.screens .zoom{height:auto;max-height:none;padding:0}
 .screens .zoom img{width:100%}
+.shot video{display:block;width:100%;height:auto;background:var(--navy);border:1px solid var(--line);border-radius:var(--radius)}
 .sub-head .more{margin-top:18px}
 
 .sub{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:40px;padding:48px 0;border-top:1px solid var(--line)}

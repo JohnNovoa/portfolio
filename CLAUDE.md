@@ -16,6 +16,7 @@ assets/css/site.css     Todo el diseño
 assets/js/site.js       Lightbox de imágenes y botón "Copy email"
 assets/fonts/           Archivo variable (licencia OFL)
 assets/img/             Imágenes WebP
+assets/video/           Videos MP4 sin sonido, con portada WebP en assets/img/
 assets/favicon.svg
 assets/John-Novoa-CV.pdf  CV que descargan los botones "Download CV"
 tools/add_image.py      Convierte una imagen original en los WebP del sitio
@@ -104,6 +105,7 @@ Todo lo de esta lista está publicado (último commit de contenido: `37d3cf3`).
 - Destacados de la portada, en el orden que decidió John: Mobile Humanoid, SOLIDWORKS Automation Tools, Quadruped, Dual-Arm, Pizza Carrier. Los enlaces Previous/Next siguen el mismo orden. Se quitó "Most recent first" porque ya no se cumple.
 - Inicio: descripción nueva (productos físicos, procesos, CAM y FEA) y cuatro imágenes: Mobile Humanoid físico (la más grande), Dual-Arm, análisis del chest frame y molde de inyección.
 - SOLIDWORKS Automation Tools: página completa con capturas y enlace al repo público de cada herramienta. Orden: Exporter, BOM, Property Manager. Resultado confirmado por John: menos tareas repetitivas, de horas a minutos según el tamaño del proyecto. Se menciona Claude. Sin el instalador (SolidWorks Standards Setup), por decisión de John. Material y guía en `../Automation_Tools/`.
+- Videos de las tres herramientas (uno por sección, `assets/video/`), publicados el 31 dic 2026 con el "sí" de John. Cómo rehacerlos: `../Automation_Tools/GUIDE.md`, "Videos".
 - CV en PDF actualizado. Robot.com figura como "2026" en el sitio (decisión de John). El CV dice "Jan 2026 - Nov 2026".
 - Celular: corregido el espacio vertical de los encabezados de proyecto, el contenido y el pie. Causa: `.wrap` ponía a cero el relleno superior e inferior. En el corte de 680 px, `.wrap` solo debe cambiar el relleno lateral.
 - Pie de página: "Updated December 2026" en las 12 páginas. Actualizarlo cuando cambie el contenido.
