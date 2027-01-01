@@ -22,21 +22,32 @@
   status.className = 'sr';
   status.setAttribute('role', 'status');
   document.body.appendChild(status);
+  var showCopied = function (el) {
+    if (el.classList.contains('done')) return;
+    var label = el.textContent;
+    el.style.minWidth = el.offsetWidth + 'px';
+    el.textContent = 'Email copied';
+    el.classList.add('done');
+    status.textContent = 'Email address copied';
+    setTimeout(function () { el.textContent = label; el.style.minWidth = ''; el.classList.remove('done'); status.textContent = ''; }, 2200);
+  };
+  var canCopy = navigator.clipboard && window.isSecureContext;
   document.querySelectorAll('.copy').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var text = btn.getAttribute('data-copy');
-      var done = function () {
-        var label = btn.textContent;
-        btn.textContent = 'Email copied';
-        btn.classList.add('done');
-        status.textContent = 'Email address copied';
-        setTimeout(function () { btn.textContent = label; btn.classList.remove('done'); status.textContent = ''; }, 2200);
-      };
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(done, function () { window.location.href = 'mailto:' + text; });
-      } else {
-        window.location.href = 'mailto:' + text;
-      }
+      var openMail = function () { window.location.href = 'mailto:' + text; };
+      if (canCopy) navigator.clipboard.writeText(text).then(function () { showCopied(btn); }, openMail);
+      else openMail();
+    });
+  });
+
+  // "Email me" links open the mail app and also copy the address,
+  // because nothing opens on computers without a mail app set up
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (!canCopy) return;
+      var text = link.getAttribute('href').slice(7);
+      navigator.clipboard.writeText(text).then(function () { showCopied(link); }, function () {});
     });
   });
 })();
