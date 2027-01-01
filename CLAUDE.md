@@ -106,9 +106,9 @@ Todo lo de esta lista está publicado (último commit de contenido: `37d3cf3`).
 - Inicio: descripción nueva (productos físicos, procesos, CAM y FEA) y cuatro imágenes: Mobile Humanoid físico (la más grande), Dual-Arm, análisis del chest frame y molde de inyección.
 - SOLIDWORKS Automation Tools: página completa con capturas y enlace al repo público de cada herramienta. Orden: Exporter, BOM, Property Manager. Resultado confirmado por John: menos tareas repetitivas, de horas a minutos según el tamaño del proyecto. Se menciona Claude. Sin el instalador (SolidWorks Standards Setup), por decisión de John. Material y guía en `../Automation_Tools/`.
 - Videos de las tres herramientas (uno por sección, `assets/video/`), publicados el 31 dic 2026 con el "sí" de John. Cómo rehacerlos: `../Automation_Tools/GUIDE.md`, "Videos".
-- CV en PDF actualizado. Robot.com figura como "2026" en el sitio (decisión de John). El CV dice "Jan 2026 - Nov 2026".
+- CV en PDF actualizado. Robot.com figura como "2026" en el sitio (decisión de John). El CV dice "Jan 2026 - Nov 2026". Encabezado del sitio y del CV: "Mechanical Engineer", sin "Senior" (decisión de John). Los cargos de Robot.com e Idascol sí llevan "Senior".
 - Celular: corregido el espacio vertical de los encabezados de proyecto, el contenido y el pie. Causa: `.wrap` ponía a cero el relleno superior e inferior. En el corte de 680 px, `.wrap` solo debe cambiar el relleno lateral.
-- Pie de página: "Updated December 2026" en las 12 páginas. Actualizarlo cuando cambie el contenido.
+- Pie de página: "Updated January 2027" en las 12 páginas. Actualizarlo cuando cambie el contenido.
 
 ## Pendientes para la próxima sesión
 
