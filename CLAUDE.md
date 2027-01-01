@@ -1,6 +1,6 @@
 # Portafolio web de John Novoa
 
-Sitio estático del portafolio de John Novoa, Senior Mechanical Engineer en Colombia. Sirve para postularse a cargos de diseño mecánico, sobre todo remotos con empresas extranjeras. El público son reclutadores e ingenieros que lo revisan en pocos minutos, muchas veces desde el celular.
+Sitio estático del portafolio de John Novoa, Mechanical Engineer en Colombia. Sirve para postularse a cargos de diseño mecánico, sobre todo remotos con empresas extranjeras. El público son reclutadores e ingenieros que lo revisan en pocos minutos, muchas veces desde el celular.
 
 - Repositorio: https://github.com/JohnNovoa/portfolio (público)
 - Web: https://johnnovoa.github.io/portfolio/ (GitHub Pages, rama `main`, carpeta raíz)
